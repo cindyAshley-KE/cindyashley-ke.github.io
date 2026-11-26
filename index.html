@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cindy Ashley | Product Operations Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F0E3;--surface:#FFFAF1;--ink:#3A2217;--muted:#6B5446;--line:#DCCDB6;--accent:#5C6325;--accent-ink:#FFF8EA;--code:#B58BA9;--code-ink:#2E1A10;
+--head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Newsreader",Georgia,"Times New Roman",serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1A12;--surface:#3A261C;--ink:#F4EBDD;--muted:#CDBBA8;--line:#5A4235;--accent:#B9C66B;--accent-ink:#2A1A12;--code:#C9A3BE;--code-ink:#2E1A10}}
+:root[data-theme="dark"]{--bg:#2A1A12;--surface:#3A261C;--ink:#F4EBDD;--muted:#CDBBA8;--line:#5A4235;--accent:#B9C66B;--accent-ink:#2A1A12;--code:#C9A3BE;--code-ink:#2E1A10}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.65}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--code);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0 0 .6em}
+h1{font-size:clamp(2.2rem,6vw,3.7rem);font-weight:700;letter-spacing:-.02em;max-width:18ch}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:500}
+p{margin:0 0 1em;max-width:64ch}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;padding:1rem 0;font-family:var(--head);font-size:1rem}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav .name{font-weight:700;margin-right:auto}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--head);font-size:.95rem;color:var(--accent);font-weight:500;margin:0 0 .8rem}
+.hero{padding:2.5rem 0 3rem;display:grid;gap:2.5rem;grid-template-columns:1.1fr 1fr;align-items:center}
+.lede{font-size:1.3rem;color:var(--muted)}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{font-family:var(--head);font-weight:500;font-size:1rem;padding:.7rem 1.2rem;border-radius:6px;text-decoration:none;border:2px solid var(--accent);display:inline-block}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn.sec{color:var(--accent)}
+.trail{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.4rem}
+.stops{list-style:none;margin:0 0 1rem;padding:0 0 0 1.4rem;border-left:3px solid var(--line)}
+.stops li{position:relative;padding:0 0 1rem 1rem;font-family:var(--head);font-size:1rem;color:var(--muted)}
+.stops li::before{content:"";position:absolute;left:-2.05rem;top:.3rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.stops li.done{color:var(--ink)}
+.stops li.done::before{background:var(--accent);border-color:var(--accent)}
+.codebox{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.codebox input{width:7rem;font:700 1.3rem var(--head);letter-spacing:.3em;text-align:center;padding:.5rem;border:2px solid var(--code);border-radius:6px;background:var(--surface);color:var(--ink)}
+.codebox button{font:500 1rem var(--head);padding:.65rem 1rem;border:0;border-radius:6px;background:var(--code);color:var(--code-ink);cursor:pointer}
+.hint,.msg{font-family:var(--head);font-size:.9rem;color:var(--muted);margin:.7rem 0 0}
+.msg{color:var(--ink);min-height:2.6em}
+.proof{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));padding:0 0 3rem}
+.proof div{border-left:5px solid var(--code);padding-left:1rem}
+.proof b{display:block;font:700 2rem var(--head)}
+.proof span{font-family:var(--head);font-size:.95rem;color:var(--muted)}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.6rem;margin-bottom:1.25rem}
+.result{border-left:5px solid var(--code);padding:.2rem 0 .2rem 1rem;font-size:1.2rem;margin-bottom:1.2rem}
+.grid2{display:grid;gap:1.25rem;grid-template-columns:1fr 1fr}
+details{border-top:1px solid var(--line);padding:.8rem 0}
+summary{font-family:var(--head);font-weight:500;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:1rem;margin-top:.6rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);font-weight:500}
+.wide{overflow-x:auto}
+ul.plain{padding-left:1.2rem;max-width:64ch}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.cards>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.2rem}
+.cards p{font-size:1rem;color:var(--muted);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none;margin:0}
+.tags li{font-family:var(--head);font-size:.9rem;border:1px solid var(--line);border-radius:99px;padding:.25rem .8rem;background:var(--surface)}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font-family:var(--head);font-size:.95rem;color:var(--muted)}
+.flow{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));counter-reset:s;list-style:none;padding:0;margin:.6rem 0 1.4rem}
+.flow li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;font-family:var(--head);font-size:.92rem;line-height:1.4;counter-increment:s}
+.flow li::before{content:counter(s);display:block;font-weight:700;font-size:1.1rem;color:var(--accent);margin-bottom:.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:.4rem 0 .6rem}
+.chips li{border-radius:8px;padding:.4rem .8rem;font:500 .9rem var(--head);color:#2A1A12}
+.note{font-family:var(--head);font-size:.85rem;color:var(--muted)}
+.phone{max-width:17rem;margin:.4rem auto 0;border:6px solid #3A2217;border-radius:26px;overflow:hidden;background:#FDF9E7;color:#1A1A1A;font-family:var(--head)}
+.phone .bar{background:#6E5A00;color:#FFF8D6;padding:.7rem 1rem;font-size:.85rem;display:flex;justify-content:space-between}
+.phone .sheet{padding:1rem}
+.phone h4{margin:0 0 .5rem;font-size:1.1rem}
+.phone p{font-size:.8rem;line-height:1.4;color:#1A1A1A;margin:0 0 .8rem}
+.phone .field{background:#fff;border:1px solid #E8DE9A;border-radius:6px;padding:.55rem .7rem;letter-spacing:.35em;font-size:1rem;margin-bottom:.7rem}
+.phone .go{background:#FFD60A;text-align:center;padding:.6rem;border-radius:6px;font-weight:500}
+@media (max-width:760px){.hero,.grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+<a class="name" href="#top">Cindy Ashley</a>
+<a href="#cases">Case studies</a><a href="#beyond">Beyond the apps</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero" id="top">
+<div>
+<p class="eyebrow">Product Operations | Nairobi, Kenya | Open to remote roles</p>
+<h1>I turn frontline feedback into shipped product fixes.</h1>
+<p class="lede">I run operations for the VIPI apps, a Kenyan delivery and mobility platform. I approve vendors and riders, follow orders from vendor to rider to customer, and bring what I see to the developers.</p>
+<div class="btns"><a class="btn pri" href="#cases">Read the case studies</a><a class="btn sec" href="#contact">Contact me</a></div>
+</div>
+<div class="trail" aria-labelledby="trailh">
+<h3 id="trailh">Try one of my fixes: confirm a delivery</h3>
+<ol class="stops">
+<li class="done">Order placed by customer</li>
+<li class="done">Vendor marks it ready for dispatch</li>
+<li class="done">Rider arrives at the customer</li>
+<li id="last">Customer shares code, rider enters it</li>
+</ol>
+<div class="codebox">
+<label for="code" class="hint" style="margin:0">Delivery code</label>
+<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="msg">
+<button id="go" type="button">Complete delivery</button>
+</div>
+<p class="hint">Demo code: 4821. In the real app, only the customer sees the code.</p>
+<p class="msg" id="msg" role="status" aria-live="polite">The rider cannot finish this order without the customer’s code.</p>
+</div>
+</header>
+
+<div class="proof" aria-label="Highlights">
+<div><b>15</b><span>staff trained on the apps and processes</span></div>
+<div><b>5</b><span>teams coordinated in Jira</span></div>
+<div><b>3</b><span>apps administered: User, Vendor, Rider</span></div>
+<div><b>0</b><span>“delivered but never received” complaints after the delivery-code fix</span></div>
+</div>
+
+<section id="cases">
+<h2>Case studies</h2>
+
+<article class="case">
+<h3>1. Stopping false “delivered” orders</h3>
+<p class="result">After a delivery code and a payout threshold went live, complaints of “marked delivered but never received” stopped entirely.</p>
+<div class="grid2">
+<div><h3>Problem</h3><p>Customers told support, often days later, that an order never arrived even though the app showed it as delivered. This happened roughly weekly, and in busy periods we could not call every customer and rider to check.</p></div>
+<div><h3>Root cause</h3><p>Riders could withdraw earnings the moment they tapped “Delivered,” and nothing required the customer to confirm. Marking an order done early cost nothing and paid immediately.</p></div>
+</div>
+<details><summary>Options I considered</summary>
+<div class="wide"><table>
+<tr><th>Option</th><th>Decision</th></tr>
+<tr><td>Call customers and riders</td><td>Rejected. Does not scale at high volume.</td></tr>
+<tr><td>Photo or GPS proof</td><td>Rejected. Live GPS tracking was not possible in the app at the time.</td></tr>
+<tr><td>Delay all rider payouts</td><td>Rejected. Penalizes honest riders.</td></tr>
+<tr><td><strong>Delivery code + withdrawal threshold</strong></td><td><strong>Chosen.</strong> Fixes verification and incentive, and was feasible to build.</td></tr>
+</table></div></details>
+<details open><summary>The delivery flow and the rider’s screen</summary>
+<div class="grid2" style="margin-top:1rem;align-items:start">
+<ol class="flow" style="grid-template-columns:1fr">
+<li><strong>Vendor marks the order ready</strong> for dispatch.</li>
+<li><strong>Rider picks it up</strong> and travels to the customer.</li>
+<li><strong>Customer sees a code</strong> in their own app.</li>
+<li><strong>At handover, the rider asks</strong> the customer for the code.</li>
+<li><strong>Rider enters it and taps Continue.</strong> Only then does the order complete.</li>
+<li><strong>The order counts</strong> toward the rider’s 5-order withdrawal threshold.</li>
+</ol>
+<div>
+<div class="phone" role="img" aria-label="Rider app screen titled Verify OTP with a code field and a Continue button">
+<div class="bar"><span>Rider app</span><span>Online</span></div>
+<div class="sheet"><h4>Verify OTP</h4>
+<p>Confirm the OTP with the customer to complete the delivery. If it is not showing on the customer’s app, contact admin or update the app.</p>
+<div class="field" aria-hidden="true">• • • •</div>
+<div class="go">Continue</div></div>
+</div>
+<p class="note" style="text-align:center;margin-top:.8rem">Rider screen redrawn from the live app, with the rider’s name, map, and code removed.</p>
+</div>
+</div>
+</details>
+<details><summary>What shipped</summary>
+<ul class="plain"><li><strong>Delivery code (OTP).</strong> The customer gives the code to the rider only on receiving the order. The rider enters it to complete the delivery. Vendors also mark an order ready for dispatch first, so the order moves through clear stages.</li>
+<li><strong>Withdrawal threshold.</strong> Riders can withdraw only after completing 5 or more orders.</li></ul>
+<p>The code verifies. The threshold discourages. A rider cannot get around one by using the other.</p></details>
+<details><summary>How this applies elsewhere</summary>
+<p>Any marketplace that pays out on a self-reported status has this problem. Verify completion with the other party, and tie payout timing to confirmed outcomes.</p></details>
+</article>
+
+<article class="case">
+<h3>2. Designing VIPI Transit around how matatus actually work</h3>
+<p class="result">Two rounds of testing showed the first designs did not fit matatu operations. We fixed the fare model, then settled on a cash model where the conductor is accountable and a wallet system gives the owner full visibility. It has been live since the August release.</p>
+<p><em>Context: matatus are privately owned minibuses that carry much of Nairobi’s public transport. Each has an owner, a driver, and a conductor who collects fares in cash or M-Pesa mobile money.</em></p>
+<details><summary>Part 1: predefined fares did not match reality</summary>
+<p>The first version used fixed stop-by-stop fares. In real use, passengers board and alight before the final stop, and fares vary by day, weather, and route. The app’s price often differed from what the conductor charged, which risked disputes and conductors ignoring the product.</p>
+<div class="wide"><table>
+<tr><th>Option</th><th>Assessment</th></tr>
+<tr><td>Keep a fixed table and update it often</td><td>Hard to keep accurate.</td></tr>
+<tr><td>Passenger enters the fare</td><td>Easy to get wrong, and prone to disputes.</td></tr>
+<tr><td>Algorithm-based dynamic fares</td><td>Complex, and hard to trust when real fares are set on the vehicle.</td></tr>
+<tr><td><strong>Passenger enters the stop; conductor enters the fare</strong></td><td><strong>Chosen.</strong> Matches practice and keeps the conductor in control.</td></tr>
+</table></div>
+<p style="margin-top:1rem">I proposed this to the developers in a meeting, and it was adopted.</p></details>
+<details><summary>Part 2: the cash-flow model met resistance</summary>
+<p>The second version gave owners control: they paid the conductor and driver at day’s end, and conductors needed the owner’s approval to spend cash. But fuel, insurance, and SACCO payments cannot wait for a reply. Conductors resisted immediately in the trial.</p>
+<p><strong>What we did.</strong> Instead of defending the design, we met 2 drivers and 2 conductors from one SACCO. We visited their office and the place the buses operate from three times, listened to a realistic day in their working lives, and rode one trip with them.</p>
+<p><strong>Agreed solution.</strong></p>
+<ul class="plain">
+<li>The conductor controls the cash collected and is accountable for every shilling, including fuel, insurance, and SACCO bills, without waiting for approval.</li>
+<li>Wallets give transparency. All collections sit in a main account. To pay an expense, the conductor tops up that matatu’s wallet, and the money becomes available to withdraw. Owners see what each matatu earns and how it was spent.</li>
+<li>The owner and driver are paid with the conductor at the end of each day.</li></ul>
+<p>The trade moved from <em>approval before spending</em> to <em>accountability with visibility</em>.</p></details>
+<details open><summary>How the conductor app works: the flow</summary>
+<h3 style="margin-top:1rem">Selling a ticket</h3>
+<ol class="flow">
+<li><strong>Passenger boards</strong> and says where they are going.</li>
+<li><strong>Conductor enters the fare</strong> actually charged for that stop.</li>
+<li><strong>The app issues a ticket</strong> with number, source, destination, fare, passenger count, and time.</li>
+<li><strong>Tickets are listed</strong> in the day’s Tickets screen, so the trip is on record.</li>
+</ol>
+<h3>Handling the money</h3>
+<ol class="flow">
+<li><strong>Collections build up</strong> during the day in the conductor’s balance.</li>
+<li><strong>A bill comes up</strong> (fuel, insurance, SACCO, or a small misc cost).</li>
+<li><strong>Conductor tops up that wallet</strong> by choosing the wallet and amount. No owner approval is needed.</li>
+<li><strong>The owner sees it</strong>: what each matatu earned and which wallet it went to.</li>
+<li><strong>End of day:</strong> the owner and driver are paid alongside the conductor.</li>
+</ol>
+<h3>The seven wallets</h3>
+<ul class="chips" aria-label="Wallets">
+<li style="background:#E4D8AE">Main</li><li style="background:#E8D3EA">SACCO</li><li style="background:#A3B9A0">Fuel</li><li style="background:#E4B8A8">Insurance</li><li style="background:#C8D5B8">Misc</li><li style="background:#C5D9EE">Owner</li><li style="background:#E4D8AE">Driver</li>
+</ul>
+<p class="note">The conductor’s home screen also has Daily Target, Owner Charges, History, Expense, Wallet, Route Issues, and QR Code. Diagram redrawn from the app, with all amounts and personal details left out.</p>
+</details>
+<details><summary>What I learned</summary>
+<ul class="plain"><li>Test with the people who do the work. Both problems appeared within days of real use.</li>
+<li>A control that creates delay will be bypassed. Visibility can replace approval when accountability is clear.</li>
+<li>Resistance is information.</li></ul>
+<p>I tested the new features before they went into the live app, and I proposed the changes in both parts.</p></details>
+</article>
+
+<article class="case">
+<h3>3. Automatic full refunds for cancelled orders</h3>
+<p class="result">Whenever a customer or vendor cancels an order, the system now refunds it in full to the customer’s M-Pesa or wallet, with no staff step.</p>
+<div class="grid2">
+<div><h3>Problem</h3><p>Refunds were processed by hand. With large order numbers, many were forgotten or delayed. The manual work was hectic and put a constraint on the system.</p></div>
+<div><h3>Fix</h3><p>I recommended a full-refund rule triggered by the cancellation itself, returning money to the original payment method. Customers are made whole by default, and the team no longer has to remember.</p></div>
+</div>
+<details><summary>How this applies elsewhere</summary>
+<p>Processes that rely on people remembering do not scale. Turn a repeated manual task into a rule triggered by the event itself.</p></details>
+</article>
+
+<div class="cards"><div><h3>4. Admin cash transfer</h3><p>An administrative option, now live, for vendor top-ups on VIPI-funded offers and for paying riders on offline orders, without a separate manual withdrawal-and-transfer step. <em>Full write-up coming.</em></p></div></div>
+</section>
+
+<section id="beyond">
+<h2>Beyond the apps</h2>
+<div class="cards">
+<div><h3>Jira across five teams</h3><p>Workflows for design and marketing, sales, operations, vendor management, and technology. I built a weekly marketing-offers workflow and vendor-tracking workflows that show onboarding stages and flag stores needing product updates.</p></div>
+<div><h3>Documentation and training</h3><p>Guides for each version of the User, Vendor, and Rider apps. I trained 15 staff and wrote the guide marketing used to produce short app tutorials, now on social media and YouTube.</p></div>
+<div><h3>Communications</h3><p>For promotions, each customer and rider group gets an offer reminder and a separate message announcing the start of the sale.</p></div>
+<div><h3>Infrastructure</h3><p>I manage the backup server behind the website and VIPIPay payments, work in cPanel and Hosting.com, renew SSL certificates, handle domain changes, and monitor storage. I also added privacy information to the website.</p></div>
+</div>
+</section>
+
+<section id="about">
+<h2>About</h2>
+<p>I studied Business Computing at Jomo Kenyatta University of Agriculture and Technology (2019 to 2024), then joined VIPI Kenya Solutions as an IT Support and Operations Officer in September 2024. Since then I have worked across VIPI Waiter and VIPI Transit from ideation through launch and live operation.</p>
+<p>My pattern: the people closest to a problem see it first. I turn what I see into a clear proposal developers can build, then test it before it goes live.</p>
+<h3>Strengths</h3>
+<ul class="tags"><li>Product operations</li><li>Process design</li><li>Feasibility assessment</li><li>Jira workflows</li><li>Documentation</li><li>Staff training</li><li>User support</li><li>Payments edge cases</li><li>Website and hosting admin</li><li>Cross-team coordination</li></ul>
+<p style="margin-top:1.2rem"><strong>Languages:</strong> Kiswahili, German, English.</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>I am looking for remote Product Operations and related roles. I work from Nairobi, Kenya (East Africa Time, UTC+3).</p>
+<div class="btns">
+<a class="btn pri" href="mailto:cindy.ashley.ke@gmail.com">cindy.ashley.ke@gmail.com</a>
+<a class="btn sec" href="https://www.linkedin.com/">LinkedIn</a>
+</div>
+</section>
+<footer>© 2026 Cindy Ashley. Case studies are shared with employer permission and contain no customer data.</footer>
+</div>
+
+<script>
+(function(){
+var input=document.getElementById('code'),btn=document.getElementById('go'),msg=document.getElementById('msg'),last=document.getElementById('last');
+function check(){
+ var v=input.value.trim();
+ if(v==='4821'){last.className='done';msg.textContent='Delivery confirmed. This order now counts toward the rider’s 5-order withdrawal threshold.';}
+ else{last.className='';msg.textContent=v?'Wrong code. The order stays open until the customer’s code is entered.':'Enter the 4-digit code the customer holds.';}
+}
+btn.addEventListener('click',check);
+input.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+})();
+</script>
+</body>
+</html>
