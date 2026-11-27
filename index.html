@@ -79,7 +79,27 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font-family:var(--he
 .phone p{font-size:.8rem;line-height:1.4;color:#1A1A1A;margin:0 0 .8rem}
 .phone .field{background:#fff;border:1px solid #E8DE9A;border-radius:6px;padding:.55rem .7rem;letter-spacing:.35em;font-size:1rem;margin-bottom:.7rem}
 .phone .go{background:#FFD60A;text-align:center;padding:.6rem;border-radius:6px;font-weight:500}
-@media (max-width:760px){.hero,.grid2{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;list-style:none;padding:0;margin:1rem 0 1.6rem;counter-reset:s}
+.steps li{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.8rem;font-family:var(--head);font-size:.92rem;line-height:1.35;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:700 1.1rem var(--head);color:var(--accent);margin-bottom:.2rem}
+.steps li:not(:last-child)::after{content:"\2192";position:absolute;right:-1.05rem;top:.9rem;color:var(--muted);font-size:1rem}
+.steps li.key{border:2px solid var(--code)}
+.steps small{display:block;color:var(--muted);font-size:.8rem;margin-top:.3rem}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.modal{background:#FFFFFF;color:#1F2937;border-radius:12px;border:1px solid #D9DEE5;overflow:hidden;font-family:var(--head);max-width:22rem;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.modal .hd{background:#E9F7EF;padding:.8rem 1rem;font-weight:700;font-size:1rem;display:flex;justify-content:space-between}
+.modal .bd{padding:1rem}
+.modal p{font-size:.78rem;line-height:1.4;color:#4B5563;margin:0 0 .8rem}
+.modal label{display:block;font-size:.75rem;font-weight:700;margin:.5rem 0 .2rem}
+.modal label i{font-weight:400;color:#6B7280;font-style:normal}
+.modal .in{border:1px solid #CBD2DA;border-radius:6px;padding:.5rem .6rem;font-size:.8rem;color:#8A94A0;background:#fff}
+.modal .in.filled{color:#1F2937}
+.modal .ta{min-height:3.4rem}
+.modal .ft{border-top:1px solid #E5E7EB;padding:.7rem 1rem;display:flex;gap:.5rem;justify-content:flex-end}
+.modal .b1{border:1px solid #CBD2DA;border-radius:6px;padding:.4rem .8rem;font-size:.8rem}
+.modal .b2{background:#2E9E5B;color:#fff;border-radius:6px;padding:.4rem .8rem;font-size:.8rem;font-weight:700}
+.cap{font-family:var(--head);font-size:.85rem;color:var(--muted);text-align:center;margin-top:.6rem}
+@media (max-width:760px){.hero,.grid2,.screens{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.steps li:not(:last-child)::after{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -172,7 +192,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font-family:var(--he
 
 <article class="case">
 <h3>2. Designing VIPI Transit around how matatus actually work</h3>
-<p class="result">Two rounds of testing showed the first designs did not fit matatu operations. We fixed the fare model, then settled on a cash model where the conductor is accountable and a wallet system gives the owner full visibility. It has been live since the August release.</p>
+<p class="result">Two rounds of testing showed the first designs did not fit matatu operations. We fixed the fare model, then settled on a cash model where the conductor is accountable and a wallet system gives the owner full visibility. It has been live since the August 2026 release.</p>
 <p><em>Context: matatus are privately owned minibuses that carry much of Nairobi’s public transport. Each has an owner, a driver, and a conductor who collects fares in cash or M-Pesa mobile money.</em></p>
 <details><summary>Part 1: predefined fares did not match reality</summary>
 <p>The first version used fixed stop-by-stop fares. In real use, passengers board and alight before the final stop, and fares vary by day, weather, and route. The app’s price often differed from what the conductor charged, which risked disputes and conductors ignoring the product.</p>
@@ -223,8 +243,8 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font-family:var(--he
 </article>
 
 <article class="case">
-<h3>3. Automatic full refunds for cancelled orders</h3>
-<p class="result">Whenever a customer or vendor cancels an order, the system now refunds it in full to the customer’s M-Pesa or wallet, with no staff step.</p>
+<h3>3. Automatic refunds for cancelled orders</h3>
+<p class="result">Whenever a customer or vendor cancels an order, the system now refunds it to the customer’s M-Pesa or wallet, with no staff step. The refund is in full, except for a 10% fee when a customer cancels after the vendor has started preparing the order.</p>
 <div class="grid2">
 <div><h3>Problem</h3><p>Refunds were processed by hand. With large order numbers, many were forgotten or delayed. The manual work was hectic and put a constraint on the system.</p></div>
 <div><h3>Fix</h3><p>I recommended a full-refund rule triggered by the cancellation itself, returning money to the original payment method. Customers are made whole by default, and the team no longer has to remember.</p></div>
@@ -233,7 +253,69 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font-family:var(--he
 <p>Processes that rely on people remembering do not scale. Turn a repeated manual task into a rule triggered by the event itself.</p></details>
 </article>
 
-<div class="cards"><div><h3>4. Admin cash transfer</h3><p>An administrative option, now live, for vendor top-ups on VIPI-funded offers and for paying riders on offline orders, without a separate manual withdrawal-and-transfer step. <em>Full write-up coming.</em></p></div></div>
+<article class="case">
+<h3>4. Admin cash transfer for offers and offline orders</h3>
+<p class="result">I proposed an admin payment tool, now live, that sends one-off M-Pesa payments to vendors and riders with a note on why. Money that used to move by hand is now labelled and traceable.</p>
+<div class="grid2">
+<div><h3>Vendors and offers</h3><p>When we ran offers, the app paid vendors only the discounted amount, and we transferred the extra by hand. Vendors could not confirm the cash came from us, our finances were hard to balance, and a late payment could not be matched to an offer.</p></div>
+<div><h3>Riders and offline orders</h3><p>Some orders were done offline by riders who might not even be in the app. Paying them meant a separate manual withdrawal and transfer.</p></div>
+</div>
+
+<details open><summary>The flow</summary>
+<ol class="steps">
+<li><strong>Gap found</strong><small>Offer difference, offline order, or a correction</small></li>
+<li><strong>Form opened</strong><small>Admin opens the payment form for a vendor or rider</small></li>
+<li class="key"><strong>Details added</strong><small>Amount, M-Pesa phone, and a note giving the reason</small></li>
+<li><strong>Payment sent</strong><small>A real transfer goes out right away</small></li>
+<li><strong>Record kept</strong><small>The note stays with the payment, so it can be traced</small></li>
+</ol>
+<p class="cap" style="margin-top:-.8rem;text-align:left">The highlighted step is the key design choice: the note turns a bare transfer into a record.</p>
+</details>
+
+<details open><summary>The screens</summary>
+<div class="screens" style="margin-top:1rem">
+<div>
+<div class="modal" role="img" aria-label="Admin form to pay a rider, with amount, M-Pesa phone, account name and notes fields">
+<div class="hd"><span>Pay a rider</span><span>&times;</span></div>
+<div class="bd">
+<p>A one-off payment for any amount, separate from delivery earnings and wallet balance. Sends a real transfer to the number below right away.</p>
+<label>Amount (KES) *</label><div class="in">e.g. 500</div>
+<label>M-Pesa Phone * <i>(where the money is actually sent)</i></label><div class="in">e.g. 0712345678</div>
+<label>Account Name</label><div class="in">Name on account</div>
+<label>Notes <i>(optional)</i></label><div class="in ta">Reason for this payment…</div>
+</div>
+<div class="ft"><span class="b1">Cancel</span><span class="b2">Send Payment</span></div>
+</div>
+<p class="cap">Riders: pays anyone who did an offline order, in the app or not</p>
+</div>
+<div>
+<div class="modal" role="img" aria-label="Admin form to pay a vendor, with amount, M-Pesa phone, account name and notes fields">
+<div class="hd" style="background:#F1ECF8"><span>Pay a vendor</span><span>&times;</span></div>
+<div class="bd">
+<p>A one-off payment for any amount, separate from order earnings and wallet balance (for example an incentive, goodwill payment, or correction). Sends a real transfer to the number below right away.</p>
+<label>Amount (KES) *</label><div class="in">e.g. 500</div>
+<label>M-Pesa Phone * <i>(where the money is actually sent)</i></label><div class="in">e.g. 0712345678</div>
+<label>Account Name</label><div class="in">Name on account</div>
+<label>Notes <i>(optional)</i></label><div class="in ta filled">Sample note: offer balance top-up</div>
+</div>
+<div class="ft"><span class="b1">Cancel</span><span class="b2">Send Payment</span></div>
+</div>
+<p class="cap">Vendors: tops up the extra offer cash, marked with a note</p>
+</div>
+</div>
+<p class="cap">Screens redrawn from the admin panel. All names, numbers, and amounts removed.</p>
+</details>
+
+<details><summary>How this applies elsewhere</summary>
+<p>Any platform that pays outside its normal flow needs a controlled way to do it. Bring exception payments inside the system, label each with a reason, and keep them separate from normal earnings.</p></details>
+</article>
+
+<article class="case">
+<h3>5. Featured project: the order lifecycle map</h3>
+<p class="result">One map of every step of an order, from the customer’s cart to the rider’s payout, so the case studies above can be read as one system.</p>
+<p>It shows what the customer, vendor, and rider each see at every stage, with redrawn screens for all three apps and the admin panel. It marks where the delivery code, automatic refunds, withdrawal rules, and admin payments fit.</p>
+<div class="btns"><a class="btn pri" href="https://cindyashley-ke.github.io/vipi-order-lifecycle-map/">Open the project</a><a class="btn sec" href="https://github.com/cindyashley-ke/vipi-order-lifecycle-map">View on GitHub</a></div>
+</article>
 </section>
 
 <section id="beyond">
@@ -260,7 +342,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font-family:var(--he
 <p>I am looking for remote Product Operations and related roles. I work from Nairobi, Kenya (East Africa Time, UTC+3).</p>
 <div class="btns">
 <a class="btn pri" href="mailto:cindy.ashley.ke@gmail.com">cindy.ashley.ke@gmail.com</a>
-<a class="btn sec" href="https://www.linkedin.com/">LinkedIn</a>
+<a class="btn sec" href="https://www.linkedin.com/in/cindy-ashley-64192222b/">LinkedIn</a>
 </div>
 </section>
 <footer>© 2026 Cindy Ashley. Case studies are shared with employer permission and contain no customer data.</footer>
