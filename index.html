@@ -257,6 +257,36 @@ details{padding:1.2rem 0}
 <details><summary>How this applies elsewhere</summary>
 <p>Any product team can turn raw feedback into decisions with a small shared tag set, a severity scale, a monthly count, and a rule for when counts become tickets.</p></details>
 </article>
+
+<article class="case">
+<h3>Operations dashboard (sample data)</h3>
+<p class="result">A Jira-style dashboard for a marketplace operations team: weekly promotions, an offer pipeline, expiring offers, and targets with progress bars.</p>
+<p>I designed it from the workflow I coordinate in Jira across vendor management, operations, marketing, and technology. It uses made-up vendors, offers, and numbers. It also lists who is responsible for each activity, and shows how to rebuild it in Jira with saved filters and gadgets.</p>
+<div class="btns"><a class="btn pri" href="https://cindyashley-ke.github.io/marketplace-ops-dashboard/">Open the demo</a><a class="btn sec" href="https://github.com/cindyashley-ke/marketplace-ops-dashboard">View on GitHub</a></div>
+</article>
+
+<article class="case">
+<h3>Expense reminder tool</h3>
+<p class="result">A Google Sheets script that emails you before due dates, so routine and monthly bills are never missed.</p>
+<div class="grid2">
+<div><h3>What it does</h3><ul class="plain"><li>Reminds you 3 days before a monthly due date, and on the day</li><li>Sends a monthly overview, including items with no due date</li><li>Emails a weekly expense list and what you logged as spent</li></ul></div>
+<div><h3>Why I built it</h3><p>Small recurring costs are easy to forget. This keeps them in one sheet that you already know how to use, with no paid tools and no data leaving your Google account.</p></div>
+</div>
+<div class="btns"><a class="btn pri" href="https://github.com/cindyashley-ke/expense-reminders">View on GitHub</a></div>
+</article>
+
+<article class="case">
+<h3>Root cause analysis: three marketplace problems</h3>
+<p class="result">Three analyses of real problems: false deliveries, missed refunds, and slow order acceptance. The first two led to shipped fixes. The third is still being solved.</p>
+<details open><summary>Try it: ask “why?”</summary>
+<div style="margin-top:1rem">
+<p style="margin:0 0 .8rem"><strong>Problem:</strong> customers say orders marked delivered never arrived.</p>
+<ol id="rcaw" style="padding-left:1.2rem;margin:0 0 1rem" aria-live="polite"></ol>
+<div class="btns" style="margin-top:0"><button id="rcab" type="button" class="btn pri" style="font:inherit;font-weight:600;cursor:pointer">Ask why</button><button id="rcar" type="button" class="btn sec" style="font:inherit;font-weight:600;cursor:pointer;background:none">Start again</button></div>
+<p id="rcaroot" style="margin:1rem 0 0"></p>
+</div></details>
+<div class="btns"><a class="btn pri" href="https://cindyashley-ke.github.io/root-cause-analysis/">Open the full analyses</a><a class="btn sec" href="https://github.com/cindyashley-ke/root-cause-analysis">View on GitHub</a></div>
+</article>
 </section>
 <section id="cases">
 <h2>Case studies</h2>
@@ -463,6 +493,21 @@ s.addEventListener('change',function(){
  t.innerHTML=n.map(function(k,i){return '<li><strong>'+k+':</strong> '+p[i]+'</li>';}).join('');
  l.textContent='What it led to: '+p[5]+'.';
 });
+})();
+</script>
+<script>
+(function(){
+var W=[['Why did customers say they never got their orders?','The app showed them as delivered.'],['Why did it show delivered?','The rider tapped Delivered without handing over the order.'],['Why would a rider do that?','Tapping Delivered released earnings for withdrawal.'],['Why was money released on a tap alone?','Nothing required the customer to confirm receipt.'],['Why was that missing?','The design trusted a status that only the rider controlled.']];
+var ol=document.getElementById('rcaw'),b=document.getElementById('rcab'),r=document.getElementById('rcar'),root=document.getElementById('rcaroot'),n=0;
+if(!ol)return;
+function draw(){
+ ol.innerHTML=W.slice(0,n).map(function(w){return '<li style="margin-bottom:.6rem"><span style="display:block;font-size:.85rem;color:var(--muted)">'+w[0]+'</span>'+w[1]+'</li>';}).join('');
+ if(n>=W.length){b.disabled=true;b.style.opacity='.5';root.innerHTML='<strong>Root cause:</strong> payout depended on a status only the rider could set, with no confirmation from the customer. <strong>Fix:</strong> a delivery code and a withdrawal threshold.';}
+ else{b.disabled=false;b.style.opacity='1';root.textContent='';b.textContent=n?'Ask why again':'Ask why';}
+}
+b.addEventListener('click',function(){if(n<W.length){n++;draw();}});
+r.addEventListener('click',function(){n=0;draw();});
+draw();
 })();
 </script>
 </body>
